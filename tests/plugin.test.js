@@ -49,6 +49,10 @@ test('should point at one server when either MCP file is read', () => {
   assert.equal(readJson('.mcp.json').mcpServers.patchtrail.url, url);
 });
 
+test('should declare the http transport when Claude Code reads its MCP file', () => {
+  assert.equal(readJson('.mcp.json').mcpServers.patchtrail.type, 'http');
+});
+
 test('should name each skill after its folder when the skills are listed', () => {
   const folders = readdirSync(new URL('skills/', root), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
