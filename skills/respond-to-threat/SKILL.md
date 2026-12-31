@@ -24,6 +24,7 @@ PatchTrail may apply an enforced block at once. Do not count on someone approvin
 | --- | --- | --- |
 | Simulate, list current responses | `inventory:read` | Any |
 | Look up an address | `intelligence:read` | Any, with limits |
+| Confirm a Kubernetes block | `kubernetes-security:read` | Any |
 | Watch an address | `mcp:write`, `intelligence:manage` | Respond, or the trial |
 | Block an address, shadow mode included | `mcp:write`, `signals:triage` | Growth |
 | Withdraw a block | `mcp:write`, `signals:triage` | Any |
@@ -42,15 +43,15 @@ PatchTrail may apply an enforced block at once. Do not count on someone approvin
 
 ## 2. Simulate
 
-`dry_run_response(target="<address>", action_kind="contain_ip", window_days=7, format="json")`. It changes nothing. Keep `format="json"`: the default output always shows every plane as not ready. Report:
+`dry_run_response(target="<address>", action_kind="contain_ip", window_days=7, format="json")`. It changes nothing. Keep `format="json"`: the default output always shows every plane as not ready. Fields that are false or zero can be left out of the JSON: no `safety_passed` means that the check failed, no `ready` means not ready, and a missing count is 0. Report:
 
 - `safety_passed` and any `rejection_reasons`;
 - `collateral_baseline_hits`: normal traffic the block would also have stopped;
 - `matched_attack_events`: attack traffic it would have stopped;
-- `telemetry_available`: if it is false, there was no traffic data to check, so zero normal traffic proves nothing. Say that the effect on real users is unknown, and recommend shadow mode;
+- `telemetry_available`: if it is false or missing, there was no traffic data to check, so zero normal traffic proves nothing. Say that the effect on real users is unknown, and recommend shadow mode;
 - `plane_readiness`: `ready` and `reasons` for each place the block can take effect. The server plane is called `host` here and `host_netguard` when you create the block. A ready `waf` means that a gateway is enrolled, not that the attacked route is behind it.
 
-If `safety_passed` is false, stop and explain. Do not narrow or reword the target to get past the check. If there is collateral traffic, recommend a watch or shadow mode.
+If `safety_passed` is not true, stop and explain. Do not narrow or reword the target to get past the check. If there is collateral traffic, recommend a watch or shadow mode.
 
 ## 3. Choose with the user
 
@@ -93,13 +94,18 @@ Read the mode in the answer and do not assume it:
 
 ## 6. Verify
 
-Call `manage_response(action="list_ledger", target="<address>", mode="enforce", format="json")` and take the row with your action ID. A converged state alone does not mean blocked. Check `plane_receipts` for each plane you chose:
+Call `manage_response(action="list_ledger", target="<address>", mode="enforce", format="json")` and take the row with your action ID. A converged state alone does not mean blocked. Check `plane_receipts` for each plane you chose. The server plane is called `host` here too:
 
-- `applied: true`: this plane confirmed it. Say "blocked" only for these planes.
-- `applied` is false or missing: say "requested" and give the `reason`.
+- `applied: true`: this plane confirmed it. Say "blocked" only for these planes, after the extra checks below.
+- `applied` is false or missing: say "requested" and give the `reason` if there is one. Right after enforcing this is normal, so wait a little and read the ledger again before the final report.
 - No receipt: the plane was skipped. Name it.
 
-Two planes need more care. For `firewall_feed`, applied means that the list is published, not that a firewall has fetched it. A server whose own protection is in shadow mode does not block, whatever the receipt says: check the protection mode in `get_plane_briefing(plane="host", target="<hostname>")`.
+`applied: true` is not enough on these planes:
+
+- `waf`: only routes behind the enrolled gateway are covered. Make sure that the attacked route is one of them.
+- `firewall_feed`: the list is published, but a firewall may not have fetched it yet.
+- `host`: a server whose own protection is in shadow mode does not block. Check the protection mode in `get_plane_briefing(plane="host", target="<hostname>")`.
+- `k8s_containment`: a namespace in shadow mode does not block. Check `query_runtime(view="k8s_containment")`: a request with status `shadow` stops nothing, and the `egress_block` playbook stops only outgoing traffic. If you cannot read this view, say "requested, not confirmed".
 
 Report the mode, the result for each plane, the hits and the expiry time. Then check that the user's own service still answers.
 

@@ -7,7 +7,7 @@ description: Take the vulnerable packages PatchTrail has found in this repositor
 
 Uses the findings the team already tracks: which vulnerabilities are known to be exploited, and which single upgrade closes the most of them. To check a project PatchTrail does not know, use `scan-project`.
 
-It cannot tell which of these packages are deployed. Repository findings come from lockfiles, and PatchTrail does not link them to running pods. If the user asks what is running, say so and offer `investigate-host` for the server or cluster.
+Findings from lockfiles are not linked to running pods. If the team also submits image builds from CI, `query_exposure(view="signals", asset_id="<Asset ID>", running_affected_pods=true)` returns the findings seen in running pods. An empty result does not prove that nothing is deployed. For what runs on a server or cluster, offer `investigate-host`.
 
 ## Access
 
@@ -32,7 +32,7 @@ If there is no match, try `get_plane_briefing(plane="repo", target="<owner/name>
 3. `query_exposure(view="signals", asset_id="<Asset ID>", known_exploited=true)` returns only those known to be exploited.
 4. `get_remediation(kind="package_fix", id="<Fix ID>")` gives the details of one upgrade.
 
-The findings list has no installed version. Take it from the briefing or from `package_fix`. The `Runtime` column stays `-` for repository findings and says nothing about deployment.
+The findings list has no installed version. Take it from the briefing or from `package_fix`. The `Runtime` column stays `-` and says nothing about deployment.
 
 If the list is empty, look at the coverage and the observed date, then call `query_telemetry_health(preset="problems", plane="repo", q="<name>")`. Report "nothing found" only when the data is current.
 

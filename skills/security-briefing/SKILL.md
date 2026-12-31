@@ -19,9 +19,9 @@ A short, ordered answer to "what needs attention?". This skill only reads. Do no
 1. `get_action_feed(plane="all", priority="urgent")`. If it returns little, repeat with `priority="actionable"`.
 2. `list_detections(status="active", severity="critical")`, then `severity="high"`.
 3. `query_cases(view="list", status="active")`.
-4. `get_action_feed(plane="domain", priority="actionable")` for domains and certificates. For a domain that needs a closer look, `query_surface(view="alerts", domain="<domain>")`.
+4. `query_surface(view="domains")`, then `query_surface(view="alerts", domain="<domain>")` for each domain. The feed does not include certificate alerts. If there are many domains, check the main ones and name the rest as not checked.
 5. `query_telemetry_health(preset="problems")`. Always run this one: a silent source looks the same as a safe one.
-6. For the top one to three items, get the evidence: `get_plane_briefing(plane=…, target=…)`, or `get_remediation(kind=…, id=…)` with the ID from the feed. The briefing accepts only `host`, `repo`, `cluster`, `domain`, `ip`, `crypto` and `actor`. A section missing from it was not checked, so do not report it as empty.
+6. For the top one to three items, get the evidence: `get_plane_briefing(plane=…, target=…)`, or `get_remediation(kind=…, id=…)` with the ID from the feed. The briefing accepts only `host`, `repo`, `cluster`, `domain`, `ip`, `crypto` and `actor`. An empty or missing section can mean that the call failed, so do not report it as "none".
 
 If the user asked about one area, pass it as `plane` in step 1 (`repo`, `host`, `cluster`, `domain`, `waf`, `runtime`, `crypto` or `threat`) and skip the steps that do not apply.
 
