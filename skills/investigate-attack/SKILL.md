@@ -29,7 +29,7 @@ Starts from an address, a detection or a case, and answers what happened, what w
 3. `get_event_sample(plane="<plane>", sample_id="<event_id>")` shows one or two decisive events in full.
 4. `query_runtime(view="incident_timeline", ip="<address>")` puts events in order.
 5. `query_runtime(view="host_ip_activity", ip="<address>")` shows contact with servers.
-6. `query_runtime(view="cve_exploitations", ip="<address>")` shows known vulnerabilities it tried.
+6. `query_runtime(view="cve_exploitations", ip="<address>")` shows known vulnerabilities it tried. It needs Investigate, so on a refusal continue without it and say so.
 
 If the plan has no event search, these calls can be refused, steps 4 and 5 included. Then work from the address lookup, the detections and the case, and say that the view is partial.
 

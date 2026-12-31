@@ -38,7 +38,7 @@ Skip the sign-in step if you only want `scan-project` and `add-ci-check`.
 /plugin install patchtrail --marketplace patchtrail-io/plugin
 ```
 
-On versions before 2.1.275, run `/plugin marketplace add patchtrail-io/plugin` and then `/plugin install patchtrail@patchtrail`. Sign in with `/mcp`.
+If your version does not know `--marketplace`, run `/plugin marketplace add patchtrail-io/plugin` and then `/plugin install patchtrail@patchtrail`. Sign in with `/mcp`.
 
 ### Codex
 

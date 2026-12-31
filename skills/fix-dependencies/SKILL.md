@@ -20,7 +20,7 @@ Uses the team's own findings, so it can show what a lockfile scan cannot: which 
 2. Call `find_targets(kind="repo", q="<name>")`.
 3. Use the row whose name matches the repository exactly, and keep its Asset ID. A partial match is a different repository.
 
-If there is no match, the repository is not connected. The user can connect it at https://app.patchtrail.io. Offer `scan-project` for now and stop.
+If there is no match, the repository is not connected. A GitHub repository can be connected at https://app.patchtrail.io. Any other host has to submit its lockfiles from CI, as described in the [CI guide](https://docs.patchtrail.io/reference/cli-and-ci/). Offer `scan-project` for now and stop.
 
 ## 2. Collect the findings
 
