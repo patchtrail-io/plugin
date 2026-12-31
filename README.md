@@ -1,29 +1,36 @@
 # PatchTrail plugin
 
-Connects AI coding agents to [PatchTrail](https://patchtrail.io/). Your agent can check a project's packages, add a check to CI, see which vulnerable software is actually running, investigate an attack and, if you allow it, respond.
+With this plugin your AI coding agent can check a project's packages for known vulnerabilities and add a CI check that fails on them. Neither needs an account. Both read lockfiles, so they work for a front-end project on npm, pnpm, Yarn or Bun as well as for a backend.
 
-The plugin holds seven skills and the address of the hosted PatchTrail MCP server. It has no hooks and runs no code of its own.
+If your team uses [PatchTrail](https://patchtrail.io/), connect it to use the other five skills. The agent can then show which vulnerable packages are in running software, look into a server or an attack and, if you allow it, block an address.
+
+The plugin holds the skills and the address of the hosted PatchTrail MCP server. It has no hooks and runs no code of its own.
 
 ## Skills
 
 | Skill | What it does | Needs |
 | --- | --- | --- |
-| `scan-project` | Checks the open project's lockfiles, front end included, and finds the smallest safe upgrade | PatchTrail CLI, no account |
-| `add-ci-check` | Adds a GitHub Actions or GitLab CI job that fails on vulnerable packages | No account |
-| `fix-dependencies` | Takes PatchTrail's findings for this repository, shows which were seen running, and orders the upgrades | PatchTrail team |
+| `scan-project` | Checks the open project's lockfiles, front end included, and finds the smallest safe upgrade | PatchTrail CLI and `osv-scanner`, no account |
+| `add-ci-check` | Adds a GitHub Actions or GitLab CI job that fails at the severity you choose | No account |
+| `fix-dependencies` | Takes PatchTrail's findings for this repository, shows which were seen in running Kubernetes pods, and orders the upgrades | PatchTrail team |
 | `security-briefing` | Sums up what needs attention across code, builds, servers, clusters and domains | PatchTrail team |
 | `investigate-host` | Looks into one server or cluster: exposure, running software, activity | PatchTrail team |
-| `investigate-attack` | Works out what an address did, what it touched and whether it worked | PatchTrail team |
+| `investigate-attack` | Works out what an attacker did, what they touched and whether it worked | PatchTrail team |
 | `respond-to-threat` | Simulates a block, runs it in shadow mode, enforces it after your yes, and shows how to undo it | PatchTrail team on Growth |
+
+`scan-project` runs the `patchtrail` CLI, which needs `osv-scanner` 2.7.1 or later. The CLI runs on Linux and on Macs with Apple silicon. If either tool is missing, the agent shows you the install command and asks before running it. `add-ci-check` needs neither on your machine.
 
 Ask in your own words, for example:
 
 - "Are any of this project's packages vulnerable?"
+- "Which axios version fixes this advisory?"
 - "Make CI fail on high severity vulnerabilities."
-- "What should I fix first today?"
+- "What is urgent in PatchTrail today?"
 - "What did 203.0.113.7 do on our servers?"
 
 ## Install
+
+Skip the sign-in step if you only want `scan-project` and `add-ci-check`.
 
 ### Claude Code
 
@@ -43,11 +50,13 @@ codex mcp login patchtrail
 
 ### Cursor / Grok Build
 
-Copy the repository into the local plugins folder, then run **Developer: Reload Window**:
+Clone the repository into the local plugins folder:
 
 ```sh
 git clone https://github.com/patchtrail-io/plugin ~/.cursor/plugins/local/patchtrail
 ```
+
+Then run **Developer: Reload Window**.
 
 ### Other clients
 
@@ -59,11 +68,11 @@ https://api.patchtrail.io/mcp
 
 ## Sign-in and permissions
 
-`scan-project` and `add-ci-check` work without an account. The others need a PatchTrail team, and a [new account](https://app.patchtrail.io) starts with a 7-day trial that needs no card.
+The five connected skills need a PatchTrail team. A [new account](https://app.patchtrail.io) starts with a 7-day trial that needs no card.
 
-The first connection opens PatchTrail in your browser. There you choose the teams and permissions the agent gets. Some clients request write permissions, and those come preselected, so untick what you do not want. A Viewer stays read-only whatever is ticked. The plugin never asks for a password or an API key.
+The first connection opens PatchTrail in your browser. There you choose the teams and permissions the agent gets. If your client requests write permissions, they come preselected, so untick the ones you do not want. A Viewer stays read-only whatever is ticked. The plugin never asks for a password or an API key.
 
-| To let the agent | Grant | Plan |
+| To let the agent | Grant | Lowest plan |
 | --- | --- | --- |
 | Read findings and inventory | `inventory:read`, `signals:read` | Any |
 | Read domains and address intelligence | `surface:read`, `intelligence:read` | Any, with limits |
@@ -73,12 +82,12 @@ The first connection opens PatchTrail in your browser. There you choose the team
 
 See [plans and limits](https://docs.patchtrail.io/billing/plans-and-limits/) for the details.
 
-An enforced block can take effect at once. The `respond-to-threat` skill tells the agent to get your yes before each change, but the permissions you grant are the real limit. Leave out the write permissions if the agent should only read.
+An enforced block can take effect at once. The `respond-to-threat` skill tells the agent to get your yes before each change, or to stay within limits you set in advance if it runs unattended. The skill is only an instruction to the agent. The permissions you grant are the real limit. Leave out the write permissions if the agent should only read.
 
 ## Privacy
 
-- `scan-project` runs on your machine. It downloads public advisory data and does not send your lockfiles to PatchTrail.
-- The other skills send your agent's queries to PatchTrail. The answers go to your agent and its model provider.
+- `scan-project` runs on your machine. It downloads public advisory data and does not send your lockfiles to PatchTrail. Your agent and its model provider see the findings.
+- The five connected skills send your agent's queries to PatchTrail. The answers go to your agent and its model provider.
 - [Privacy policy](https://patchtrail.io/privacy/) and [terms](https://patchtrail.io/terms/).
 
 ## Remove

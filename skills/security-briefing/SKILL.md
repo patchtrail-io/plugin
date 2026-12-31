@@ -1,6 +1,6 @@
 ---
 name: security-briefing
-description: Summarise what needs attention now across the team's code, builds, servers, clusters and domains in PatchTrail. Use when the user asks what is urgent, what to fix today, how their security looks, or wants a daily or weekly security summary. Read-only. Needs a connected PatchTrail team.
+description: Summarise what needs attention now across the team's code, builds, servers, clusters and domains in PatchTrail. Use when the user asks for a security briefing or a daily or weekly security summary, what is urgent in PatchTrail, or which security problem to deal with first today. Not for a single repository, server or attack. Read-only. Needs a connected PatchTrail team.
 ---
 
 # Security briefing

@@ -1,6 +1,6 @@
 ---
 name: investigate-host
-description: Look into one Linux server or Kubernetes cluster in PatchTrail - what is exposed, what vulnerable software is running, and what has happened on it. Use when the user names a host, server, node or cluster and asks whether it is safe, exposed, compromised or behind on patches. Read-only. Needs a connected PatchTrail team.
+description: Find out what is exposed, what vulnerable software is running and what has happened on one Linux server or Kubernetes cluster in PatchTrail. Use when the user names a host, server, node or cluster and asks whether it is safe, exposed, hacked or missing patches. Not for performance or deployment problems. Read-only. Needs a connected PatchTrail team.
 ---
 
 # Investigate a server or cluster
@@ -22,7 +22,7 @@ Answers three questions about one machine or cluster: what is exposed, what vuln
 
 `query_telemetry_health(preset="problems", plane="host", q="<name>")`, or `plane="cluster"`. If the machine stopped reporting, start the answer with that and give the time of the last report.
 
-## 3. A server
+## 3. If it is a server
 
 1. `get_plane_briefing(plane="host", target="<ID>")`: state, open packages, recent findings. Check that the name in the answer is the one asked about.
 2. `query_runtime(view="host_findings", target="<hostname>")`: suspicious activity.
@@ -30,7 +30,7 @@ Answers three questions about one machine or cluster: what is exposed, what vuln
 4. For an address that stands out: `query_runtime(view="host_ip_activity", installation_id="<installation ID>", ip="<address>")`.
 5. For the packages that matter: `get_remediation(kind="fleet_fix", id="<fix ID>")`.
 
-## 3. A cluster
+## 3. If it is a cluster
 
 1. `get_plane_briefing(plane="cluster", target="<cluster ID>")`.
 2. `query_exposure(view="running_images", cluster_id="<cluster ID>")`: images in running pods and their findings.

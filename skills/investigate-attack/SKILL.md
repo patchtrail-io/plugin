@@ -1,6 +1,6 @@
 ---
 name: investigate-attack
-description: Work out what an attacker did and what they touched, starting from an IP address, a PatchTrail detection or a case. Use when the user asks who an address is, whether an attack succeeded, what a detection means, or wants a case explained. Read-only. Needs a connected PatchTrail team.
+description: Work out what an attacker did, what they touched and whether it worked, starting from an IP address, a PatchTrail detection or a case. Use when the user asks what an IP address did on their systems, whether an attack or break-in succeeded, what a detection means, or wants a case explained. Read-only. Needs a connected PatchTrail team.
 ---
 
 # Investigate an attack
@@ -35,9 +35,15 @@ If the plan has no event search, these calls can be refused, steps 4 and 5 inclu
 
 ## 3. Decide whether it worked
 
-Look for what happened after the request was let through:
+Read the verdict of each event first:
 
-- `blocked`: stopped. `shadow`: a rule matched but only observes, so it went through (the filter value is `would_block`). `allowed`: let through. `alert` or `observed`: recorded, so do not assume it was stopped.
+- `blocked`: stopped.
+- `shadow`: a rule matched but only observes, so the request went through. The filter value is `would_block`.
+- `allowed`: let through.
+- `alert` or `observed`: recorded. Do not assume it was stopped.
+
+Then:
+
 - For anything let through, check the target. Does it run the vulnerable version (`query_exposure(view="signals", cve_id="<CVE>")`)? Did a new process, login or outgoing connection follow (`query_runtime(view="host_findings")`, `query_runtime(view="ndr", ip="<address>")`)?
 - Run `query_telemetry_health(preset="problems")` before you conclude that nothing happened.
 

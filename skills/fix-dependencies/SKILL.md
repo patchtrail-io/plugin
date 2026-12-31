@@ -1,11 +1,11 @@
 ---
 name: fix-dependencies
-description: Take the vulnerable packages PatchTrail has found in this repository, show which are in running software, and put the upgrades in order. Use when the user asks what to fix first in this repo, which vulnerable dependencies are deployed, or wants to work through PatchTrail findings. Needs a connected PatchTrail team.
+description: Take the vulnerable packages PatchTrail has found in this repository, show which were seen in running Kubernetes pods, and put the upgrades in order. Use when the user asks which dependency to upgrade first, which vulnerable packages are deployed or running in production, or wants to work through this repository's PatchTrail findings. Needs a connected PatchTrail team. Without one, use scan-project.
 ---
 
 # Fix this repository's dependencies
 
-Uses the team's own findings, so it can show what a lockfile scan cannot: which vulnerable packages were seen in running workloads. To check a project PatchTrail does not know, use `scan-project`.
+Uses the team's own findings, so it can show what a lockfile scan cannot: which vulnerable packages were seen in running Kubernetes pods. To check a project PatchTrail does not know, use `scan-project`.
 
 ## Access
 
@@ -26,7 +26,7 @@ If there is no match, the repository is not connected. The user can connect it a
 
 1. `get_plane_briefing(plane="repo", target="<Asset ID>")` gives the coverage, the upgrades with their Fix IDs, and the top findings. Check that the name in the answer is this repository.
 2. `query_exposure(view="signals", asset_id="<Asset ID>", limit=50)` lists the open findings. Follow `cursor` if there are more.
-3. `query_exposure(view="signals", asset_id="<Asset ID>", running_affected_pods=true)` keeps those seen in running Kubernetes pods.
+3. `query_exposure(view="signals", asset_id="<Asset ID>", running_affected_pods=true)` returns only those seen in running Kubernetes pods.
 4. `get_remediation(kind="package_fix", id="<Fix ID>")` gives the details of one upgrade.
 
 If the list is empty, look at the coverage and the observed date, then call `query_telemetry_health(preset="problems", plane="repo", q="<name>")`. Report "nothing found" only when the data is current.
@@ -54,4 +54,4 @@ Then, for each agreed upgrade:
 2. Run the project's tests.
 3. If the `patchtrail` CLI is installed, scan the lockfile again to confirm that the finding is gone.
 
-Do not mark findings as resolved. PatchTrail updates them after the fix reaches the default branch, and running software changes only after a deploy. Tell the user both are still to come.
+Do not mark findings as resolved. PatchTrail updates them after the fix reaches the default branch, and running software changes only after a deploy. Tell the user that both are still to come.

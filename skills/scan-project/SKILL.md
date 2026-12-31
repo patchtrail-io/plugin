@@ -1,11 +1,11 @@
 ---
 name: scan-project
-description: Check the open project's dependencies for known vulnerabilities with the PatchTrail CLI and work out the smallest safe upgrade. Use when the user asks whether their packages, lockfile, front end or repository are vulnerable, or wants to check dependencies before a release. Needs no PatchTrail account.
+description: Check the open project's dependencies for known vulnerabilities with the PatchTrail CLI and find the smallest safe upgrade. Use when the user asks for an npm audit or a similar dependency check, whether a package, lockfile or front end is vulnerable, whether a CVE or GHSA advisory affects this project, or which version fixes it. Not for reviewing the project's own code. Needs the patchtrail CLI and osv-scanner, no PatchTrail account.
 ---
 
 # Scan this project
 
-Reads the lockfiles in the open project, front end included, and matches them against public advisories. It needs the `patchtrail` CLI and no account.
+Reads the lockfiles in the open project, front end included, and matches them against public advisories. It needs the `patchtrail` CLI and `osv-scanner`, and no account.
 
 It covers packages recorded in lockfiles. It does not review the project's own code or look for leaked secrets, malicious packages or licence problems. Say so if the user expects that.
 
@@ -36,7 +36,7 @@ echo "exit code: $?"
 
 `--download-databases` fetches public advisory data. For one lockfile, replace `--recursive .` with `--lockfile path/to/package-lock.json`.
 
-- Exit code 0: the scan ran. Findings do not change the code unless `--fail-on` is set.
+- Exit code 0: the scan ran. Findings do not change the exit code unless `--fail-on` is set.
 - "No package sources found": there is no lockfile. A `package.json` alone is not enough. Offer to create the lockfile with the project's own package manager, and ask first.
 - Any other error: show it and stop. Never report a failed scan as clean.
 
@@ -68,7 +68,7 @@ For each package:
 1. An advisory can list one fixed version per release line. Take the one on the installed line, or the next line up if there is none.
 2. The target is the highest of those versions across all the package's advisories. A lower one leaves some open.
 3. If an advisory has no fixed version, say so. Do not invent one.
-4. Find out whether the project depends on the package directly (`npm ls <package>`, `pnpm why <package>` or the equivalent). For an indirect package, prefer upgrading the parent. An override comes second.
+4. Find out whether the project depends on the package directly (`npm ls <package>`, `pnpm why <package>` or the equivalent). For an indirect package, upgrade the parent. Use an override only if no parent version brings in the fix.
 
 ## 5. Report
 
@@ -84,4 +84,4 @@ Do not change the project until the user asks. Then:
 2. Ask separately before an upgrade that can break code.
 3. Run the project's tests, then scan again and show what is left.
 
-To keep new findings out, offer `add-ci-check`. To see which findings are deployed, the team can connect PatchTrail and use `fix-dependencies`.
+To catch new findings in CI, offer `add-ci-check`. To see which findings are deployed, the team can connect PatchTrail and use `fix-dependencies`.

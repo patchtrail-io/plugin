@@ -1,6 +1,6 @@
 ---
 name: add-ci-check
-description: Add a dependency vulnerability check to GitHub Actions or GitLab CI that fails the build at a chosen severity. Use when the user wants CI to block vulnerable packages, asks for a dependency gate, or wants the PatchTrail scan to run on every pull request. Needs no PatchTrail account or API key.
+description: Add a job to GitHub Actions or GitLab CI that scans dependencies and fails the build at a chosen severity. Use when the user wants a CI check for vulnerable packages, npm audit in CI, pull requests that fail on high or critical vulnerabilities, or a dependency gate. Not for other CI jobs or for fixing a failing build. Needs no PatchTrail account or API key.
 ---
 
 # Add a CI check
@@ -88,4 +88,4 @@ Then tell the user:
 
 - The job fails the build. To block a merge, it must also be made a required check in the repository settings, which only they can do.
 - The result is in the job log. The check does not comment on pull requests.
-- A new advisory can turn an unchanged branch red. That is the check working.
+- A new advisory can turn an unchanged branch red. That is expected.

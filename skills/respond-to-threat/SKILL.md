@@ -1,6 +1,6 @@
 ---
 name: respond-to-threat
-description: Block or watch an attacking IP address through PatchTrail, safely - simulate first, observe in shadow mode, enforce after an explicit yes, then verify and keep an undo path. Use when the user asks to block, contain, stop or watch an address, to turn a shadow block into a real one, or to undo a block. Changes live systems. Needs a connected PatchTrail team.
+description: Block or watch an attacking IP address through PatchTrail. Simulates first, observes in shadow mode, enforces after an explicit yes, then verifies and keeps a way to undo it. Use when the user asks to block, ban, contain, stop or watch an IP address, to turn a shadow block into a real one, or to lift a block. Not for editing firewall or WAF config files. Changes live systems. Needs a connected PatchTrail team.
 ---
 
 # Respond to a threat
@@ -20,7 +20,7 @@ PatchTrail may apply an enforced block at once. Do not count on someone approvin
 - If the `patchtrail` tools are missing or ask for sign-in, tell the user to connect the server in their client. Sign-in opens in the browser. Never ask for a password, code or API key.
 - Call `list_teams` first. With several teams, ask which one and pass its `team_id` to every call. Compare the granted permissions with this table before you offer to act:
 
-| Action | Permissions | Plan |
+| Action | Permissions | Lowest plan |
 | --- | --- | --- |
 | Simulate, list current responses | `inventory:read` | - |
 | Watch an address | `mcp:write`, `intelligence:manage` | Respond, or the trial |
@@ -78,7 +78,7 @@ Read the mode in the answer and do not assume it. The block can also be staged f
 
 ## 6. Verify
 
-Call `list_ledger` again. Report the mode, the convergence state, the hits and the expiry time. Until it has converged, say "requested", not "blocked". Then check that the user's own service still answers.
+Call `manage_response` with `action="list_ledger"` again. Report the mode, the convergence state, the hits and the expiry time. Until it has converged, say "requested", not "blocked". Then check that the user's own service still answers.
 
 ## 7. Leave a way back
 
