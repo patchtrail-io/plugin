@@ -12,10 +12,10 @@ The plugin holds the skills and the address of the hosted PatchTrail MCP server.
 | --- | --- | --- |
 | `scan-project` | Checks the open project's lockfiles, front end included, and finds the smallest safe upgrade | PatchTrail CLI and `osv-scanner`, no account |
 | `add-ci-check` | Adds a GitHub Actions or GitLab CI job that fails at the severity you choose | No account |
-| `fix-dependencies` | Takes PatchTrail's findings for this repository, shows which were seen in running Kubernetes pods, and orders the upgrades | PatchTrail team |
+| `fix-dependencies` | Takes PatchTrail's findings for this repository, shows which are known to be exploited, and orders the upgrades | PatchTrail team |
 | `security-briefing` | Sums up what needs attention across code, builds, servers, clusters and domains | PatchTrail team |
-| `investigate-host` | Looks into one server or cluster: exposure, running software, activity | PatchTrail team |
-| `investigate-attack` | Works out what an attacker did, what they touched and whether it worked | PatchTrail team |
+| `investigate-host` | Looks into one server or cluster: exposure, running software, activity | PatchTrail team, with event history on Investigate |
+| `investigate-attack` | Works out what an attacker did, what they touched and whether it worked | PatchTrail team, with event history on Investigate |
 | `respond-to-threat` | Simulates a block, runs it in shadow mode, enforces it after your yes, and shows how to undo it | PatchTrail team on Growth |
 
 `scan-project` runs the `patchtrail` CLI, which needs `osv-scanner` 2.7.1 or later. The CLI runs on Linux and on Macs with Apple silicon. If either tool is missing, the agent shows you the install command and asks before running it. `add-ci-check` needs neither on your machine.
@@ -48,9 +48,9 @@ codex plugin add patchtrail@patchtrail
 codex mcp login patchtrail
 ```
 
-### Cursor / Grok Build
+### Cursor / Grok Build editor
 
-Clone the repository into the local plugins folder:
+Clone the repository into the editor's local plugins folder:
 
 ```sh
 git clone https://github.com/patchtrail-io/plugin ~/.cursor/plugins/local/patchtrail
@@ -76,9 +76,11 @@ The first connection opens PatchTrail in your browser. There you choose the team
 | --- | --- | --- |
 | Read findings and inventory | `inventory:read`, `signals:read` | Any |
 | Read domains and address intelligence | `surface:read`, `intelligence:read` | Any, with limits |
-| Search events | `inventory:read` | Team |
+| Search events and open the incident timeline | `inventory:read` | Investigate |
 | Watch an address | `mcp:write`, `intelligence:manage` | Respond, or the trial |
 | Block an address, shadow mode included | `mcp:write`, `signals:triage` | Growth |
+
+The trial includes reading and watching. It does not include event search or blocking.
 
 See [plans and limits](https://docs.patchtrail.io/billing/plans-and-limits/) for the details.
 

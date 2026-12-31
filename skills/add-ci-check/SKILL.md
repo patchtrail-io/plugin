@@ -18,6 +18,8 @@ Adds one job that scans the repository's lockfiles and fails at the severity the
 
 Ask which findings should fail the build: `critical`, `high`, `medium` or `low`. Each one includes everything above it. Suggest `high` if the user has no preference.
 
+A severity gate only sees findings that have a score. Advisories without one pass at every level, and that includes packages known to be malicious (`MAL-` IDs). Tell the user. On GitLab they can choose `--fail-on findings` instead, which fails on any finding. The GitHub Action does not support that value.
+
 If the CLI is installed, run the same check now so the user knows whether the first build will be red:
 
 ```sh
@@ -73,10 +75,18 @@ dependency-check:
     HOME: /tmp
   script:
     - patchtrail scan --recursive . --download-databases --fail-on high
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 ```
+
+Give the job the same triggers as the jobs already there:
+
+- The file has no merge request pipelines: leave `rules` out, or copy the rules the other jobs use. A merge request rule here would start a second pipeline, and the merge request would no longer wait for the old jobs.
+- The file already runs merge request pipelines, through `workflow:rules` or the `rules` of other jobs: add
+
+  ```yaml
+    rules:
+      - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  ```
 
 The image includes the scanner. It runs as a user without a home folder, so `HOME` points at a writable one. Check the [CLI releases](https://github.com/patchtrail-io/patchtrail-cli/releases) for a newer version. The runner needs access to `ghcr.io` and to the public advisory databases.
 
@@ -86,6 +96,7 @@ Show the user the whole file or the exact change and wait for a yes. After writi
 
 Then tell the user:
 
-- The job fails the build. To block a merge, it must also be made a required check in the repository settings, which only they can do.
+- The job fails the build. Blocking a merge takes a repository setting that only they can change. On GitHub, make the job a required status check. On GitLab, turn on **Settings > Merge requests > Pipelines must succeed**.
+- With a severity gate, findings without a score do not fail the build, known malicious packages included. They are still in the job log.
 - The result is in the job log. The check does not comment on pull requests.
 - A new advisory can turn an unchanged branch red. That is expected.
