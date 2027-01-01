@@ -1,0 +1,12 @@
+{
+  "name": "patchtrail-plugin-checks",
+  "description": "Checks for the PatchTrail plugin. The plugin itself has no dependencies.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "ajv": "8.21.0"
+  }
+}

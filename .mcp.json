@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "patchtrail": {
+      "type": "http",
+      "url": "https://api.patchtrail.io/mcp"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "patchtrail",
+  "description": "The PatchTrail plugin for AI coding agents.",
+  "owner": {
+    "name": "PatchTrail",
+    "email": "support@patchtrail.io"
+  },
+  "plugins": [
+    {
+      "name": "patchtrail",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Find what is still exposed, trace it to running software and act within the access you grant."
+    }
+  ]
+}
