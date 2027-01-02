@@ -14,6 +14,7 @@ Ask in your own words, for example:
 
 - "Which vulnerable packages are in our running software?"
 - "What should we fix first?"
+- "Make CI fail on high severity vulnerabilities."
 - "What is running on web-1, and is it exposed?"
 - "What did 203.0.113.7 do on our servers?"
 - "Block 203.0.113.7, but try it in shadow mode first."
@@ -62,19 +63,9 @@ Everything in the plugin needs sign-in and a PatchTrail team. A [new account](ht
 
 The first connection opens PatchTrail in your browser. There you choose the teams and permissions the agent gets. If your client requests write permissions, they come preselected, so untick the ones you do not want. A Viewer stays read-only whatever is ticked. The plugin never asks for a password or an API key.
 
-| To let the agent | Grant | Lowest plan |
-| --- | --- | --- |
-| Read findings and inventory | `inventory:read`, `signals:read` | Any |
-| Read domains and address intelligence | `surface:read`, `intelligence:read` | Any, with limits |
-| Search events and open the incident timeline | `inventory:read` | Investigate |
-| Watch an address | `mcp:write`, `intelligence:manage` | Respond, or the trial |
-| Block an address, shadow mode included | `mcp:write`, `signals:triage` | Growth |
+If the agent should only read, leave out every write permission. Some of them let it block addresses even when the name does not say so, and an enforced block can take effect at once. Skills are only instructions to the agent. The permissions you grant are the real limit.
 
-The trial includes reading and watching. It does not include event search or blocking.
-
-See [plans and limits](https://docs.patchtrail.io/billing/plans-and-limits/) for the details.
-
-An enforced block can take effect at once. Skills are only instructions to the agent, and the permissions you grant are the real limit. Leave out the write permissions if the agent should only read.
+What is included depends on your plan. See [permissions](https://docs.patchtrail.io/reference/mcp-and-api/) and [plans and limits](https://docs.patchtrail.io/billing/plans-and-limits/).
 
 ## Privacy
 

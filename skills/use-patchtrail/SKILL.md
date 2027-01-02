@@ -10,4 +10,4 @@ The `patchtrail` MCP server holds the instructions for each kind of request. Tak
 1. If your client already shows skills from the PatchTrail server, use the one that fits the request and stop here.
 2. Otherwise list the resources of the `patchtrail` MCP server. Pick the `skill://…/SKILL.md` whose description fits the request, read it and follow it.
 3. If the server is not connected or asks for sign-in, tell the user to sign in to PatchTrail in their client. Never ask for a password or a key.
-4. If you cannot read the instructions, only read data. Change nothing on live systems.
+4. If no instructions fit the request or you cannot read them, only read data. Change nothing on live systems.
