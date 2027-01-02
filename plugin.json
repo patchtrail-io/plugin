@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "patchtrail",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Find what is still exposed, trace it to running software and act within the access you grant.",
   "author": {
     "name": "PatchTrail",

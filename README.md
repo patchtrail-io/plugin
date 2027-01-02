@@ -1,36 +1,26 @@
 # PatchTrail plugin
 
-With this plugin your AI coding agent can check a project's packages for known vulnerabilities and add a CI check that fails on them. Neither needs an account. Both read lockfiles, so they work for a front-end project on npm, pnpm, Yarn or Bun as well as for a backend.
+This plugin connects your AI coding agent to [PatchTrail](https://patchtrail.io/). The agent can then find which vulnerable packages are in your running software and tell you what to fix first. It can also look into a server, a cluster or an attack and, if you allow it, block an address.
 
-If your team uses [PatchTrail](https://patchtrail.io/), connect it to use the other five skills. The agent can then show which vulnerable packages are in running software, look into a server or an attack and, if you allow it, block an address.
+You need a PatchTrail account and a team. To check a project without an account, use the [PatchTrail CLI](https://docs.patchtrail.io/reference/cli-and-ci/) instead.
 
-The plugin holds the skills and the address of the hosted PatchTrail MCP server. It has no hooks and runs no code of its own.
+## How it works
 
-## Skills
+The plugin holds the address of the hosted PatchTrail MCP server and one short skill, `use-patchtrail`. That skill tells the agent to read the instructions for your request from the server and follow them. The server is the only place the instructions are kept, so when they change you do not have to update the plugin.
 
-| Skill | What it does | Needs |
-| --- | --- | --- |
-| `scan-project` | Checks the open project's lockfiles, front end included, and finds the smallest safe upgrade | PatchTrail CLI and `osv-scanner`, no account |
-| `add-ci-check` | Adds a GitHub Actions or GitLab CI job that fails at the severity you choose | No account |
-| `fix-dependencies` | Takes PatchTrail's findings for this repository, shows which are known to be exploited, and orders the upgrades | PatchTrail team |
-| `security-briefing` | Sums up what needs attention across code, builds, servers, clusters and domains | PatchTrail team |
-| `investigate-host` | Looks into one server or cluster: exposure, running software, activity | PatchTrail team, with event history on Investigate |
-| `investigate-attack` | Works out what an attacker did, what they touched and whether it worked | PatchTrail team, with event history on Investigate |
-| `respond-to-threat` | Simulates a block, runs it in shadow mode, enforces it after your yes, and shows how to undo it | PatchTrail team on Growth |
-
-`scan-project` runs the `patchtrail` CLI, which needs `osv-scanner` 2.7.1 or later. The CLI runs on Linux and on Macs with Apple silicon. If either tool is missing, the agent shows you the install command and asks before running it. `add-ci-check` needs neither on your machine.
+The plugin has no hooks and runs no code of its own.
 
 Ask in your own words, for example:
 
-- "Are any of this project's packages vulnerable?"
-- "Which axios version fixes this advisory?"
-- "Make CI fail on high severity vulnerabilities."
-- "What is urgent in PatchTrail today?"
+- "Which vulnerable packages are in our running software?"
+- "What should we fix first?"
+- "What is running on web-1, and is it exposed?"
 - "What did 203.0.113.7 do on our servers?"
+- "Block 203.0.113.7, but try it in shadow mode first."
+
+What the agent can do depends on your plan and the [permissions you grant](#sign-in-and-permissions).
 
 ## Install
-
-Skip the sign-in step if you only want `scan-project` and `add-ci-check`.
 
 ### Claude Code
 
@@ -68,7 +58,7 @@ https://api.patchtrail.io/mcp
 
 ## Sign-in and permissions
 
-The five connected skills need a PatchTrail team. A [new account](https://app.patchtrail.io) starts with a 7-day trial that needs no card.
+Everything in the plugin needs sign-in and a PatchTrail team. A [new account](https://app.patchtrail.io) starts with a 7-day trial that needs no card.
 
 The first connection opens PatchTrail in your browser. There you choose the teams and permissions the agent gets. If your client requests write permissions, they come preselected, so untick the ones you do not want. A Viewer stays read-only whatever is ticked. The plugin never asks for a password or an API key.
 
@@ -84,12 +74,11 @@ The trial includes reading and watching. It does not include event search or blo
 
 See [plans and limits](https://docs.patchtrail.io/billing/plans-and-limits/) for the details.
 
-An enforced block can take effect at once. The `respond-to-threat` skill tells the agent to get your yes before each change, or to stay within limits you set in advance if it runs unattended. The skill is only an instruction to the agent. The permissions you grant are the real limit. Leave out the write permissions if the agent should only read.
+An enforced block can take effect at once. Skills are only instructions to the agent, and the permissions you grant are the real limit. Leave out the write permissions if the agent should only read.
 
 ## Privacy
 
-- `scan-project` runs on your machine. It downloads public advisory data and does not send your lockfiles to PatchTrail. Your agent and its model provider see the findings.
-- The five connected skills send your agent's queries to PatchTrail. The answers go to your agent and its model provider.
+- Your agent's queries go to PatchTrail. The answers go to your agent and its model provider.
 - [Privacy policy](https://patchtrail.io/privacy/) and [terms](https://patchtrail.io/terms/).
 
 ## Remove
